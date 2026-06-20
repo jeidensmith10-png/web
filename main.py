@@ -1,4 +1,5 @@
 from flask import Flask
+import random
 
 app = Flask(__name__)
 
@@ -27,11 +28,17 @@ facts_list = [
 "Las redes sociales tienen aspectos positivos y negativos, y debemos ser conscientes de ambos cuando utilicemos estas plataformas"
 ]
 
-import random
 @app.route('/nose')
 def nose ():
 
     return f"<p> Dato aleatorio: {random.choice(facts_list)} "
+
+
+# NUEVA PÁGINA AGREGADA
+@app.route('/secret')
+def secret():
+    resultado = random.choice(["Cara", "Cruz"])
+    return f"<h2> Lanzamiento de moneda: ¡Salió {resultado}!</h2>"
 
 
 app.run(debug=True)
